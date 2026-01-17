@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HELASTAR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI,sans-serif;
+  background:linear-gradient(135deg,#7dd3fc,#2563eb);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.card{
+  background:#fff;
+  width:80%;
+  max-width:540px;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+  text-align:center;
+}
+.heading{
+  font-family:'Orbitron',sans-serif;
+  font-size:35px;
+  color:#1e3a8a;
+}
+.marquee{
+  overflow:hidden;
+  background:#e0f2fe;
+  border-radius:8px;
+  margin:10px 0 15px;
+}
+.marquee span{
+  display:inline-block;
+  padding-left:100%;
+  white-space:nowrap;
+  animation:scroll 14s linear infinite;
+  font-size:14px;
+  color:#0369a1;
+  font-weight:600;
+}
+@keyframes scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+img{width:100%;border-radius:12px}
+#page1 img{height:160px;object-fit:cover;margin-bottom:15px}
+
+button{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+.primary{background:#2563eb;color:#fff}
+.contact{background:#22c55e;color:#fff}
+.info{background:#4f46e5;color:#fff}
+.start{background:#f97316;color:#fff}
+
+.section{display:none}
+.section.active{display:block}
+
+.carousel-container{
+  width:100%;
+  height:220px;
+  overflow:hidden;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+.carousel-track{
+  display:flex;
+  transition:transform 1s ease-in-out;
+}
+.carousel-track img{min-width:100%}
+
+.activity{
+  background:#eff6ff;
+  border-left:4px solid #2563eb;
+  padding:12px;
+  border-radius:10px;
+  font-size:14px;
+  margin-bottom:15px;
+  min-height:40px;
+}
+
+footer{font-size:12px;color:#666;margin-top:10px}
+
+/* POPUPS */
+.popup{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.popup-box{
+  background:#fff;
+  width:80%;
+  max-width:350px;
+  padding:20px;
+  border-radius:15px;
+  position:relative;
+  max-height:80vh;
+  overflow:auto;
+}
+.close{
+  position:absolute;top:5px;right:10px;
+  font-size:20px;cursor:pointer;
+}
+.icons a{font-size:32px;margin:20px}
+.whatsapp{color:#25D366}
+.email{color:#f97316}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div class="section active" id="page1">
+  <h1 class="heading">HELASTAR</h1>
+  <img src="https://i.postimg.cc/XJDy31mF/IMG-20260116-WA0005.jpg">
+  <h3>Complete simple online tasks and earn</h3>
+  <button class="primary" onclick="goPage2()">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="section" id="page2">
+  <h1 class="heading">HELASTAR</h1>
+
+  <div class="marquee">
+    <span>Welcome to HELASTAR —Power up your digital journey with Helastar's 10+ smart ways of earning build to help you win Online..</span>
+  </div>
+
+  <div class="carousel-container">
+    <div class="carousel-track">
+      <img src="https://i.postimg.cc/wTd2HByk/Screenshot-20260112-211817-Truecaller.jpg">
+      <img src="https://i.postimg.cc/wTd2HByk/Screenshot-20260112-211817-Truecaller.jpg">
+      <img src="https://i.postimg.cc/wTd2HByk/Screenshot-20260112-211817-Truecaller.jpg">
+      <img src="https://i.postimg.cc/wTd2HByk/Screenshot-20260112-211817-Truecaller.jpg">
+      <img src="https://i.postimg.cc/wTd2HByk/Screenshot-20260112-211817-Truecaller.jpg">
+    </div>
+  </div>
+
+  <div class="activity" id="activity">Loading live activity...</div>
+
+  <button class="contact" onclick="openContact()">Contact Us</button>
+  <button class="info" onclick="openInfo()">More Information</button>
+  <button class="start" onclick="window.open('https://mulastar.com/register.php?ref=Shaurya','_blank')">Get Started Today</button>
+
+  <footer>© helastar</footer>
+</div>
+</div>
+
+<!-- CONTACT POPUP -->
+<div class="popup" id="contactPopup">
+<div class="popup-box">
+<span class="close" onclick="closeContact()">×</span>
+<h3>Contact Us</h3>
+<div class="icons">
+<a class="whatsapp" href="https://wa.me/254710311013" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a class="email" href="mailto:info.helastar@gmail.com"><i class="fas fa-envelope"></i></a>
+</div>
+</div>
+</div>
+
+<!-- MORE INFO POPUP -->
+<div class="popup" id="infoPopup">
+<div class="popup-box">
+<span class="close" onclick="closeInfo()">×</span>
+
+<!-- 👇 YOU CAN REPLACE THESE PARAGRAPHS -->
+<p>
+<h3>Ways of Earning</h3>
+
+
+<h4>Watching YouTube videos</h4>
+🔥🔥🔥 GET PAID TO WATCH YOUTUBE VIDEOS! 😎 Yeah, you read that right! 💥 Just head over to our website, watch some  vids 📹, and EARN CASH 💸! It's that simple! 😏 No hassle, no stress, just pure entertainment and payout! 💰 Sound like a plan? 😊 Click, watch, and get paid! 💸 😊
+
+<h4>Playing eFootball</h4>
+🔥🔥🔥 CALLING ALL eFootball PLAYERS! 😎 If you're ready to show off your skills and take home some serious cash 💸, then get ready to rumble! 💥 Play the eFootball game and WIN BIG! 🏆 If you emerge victorious, you'll be SWAGGERING your way to the bank with your prize 💰! Don't miss out on this chance to prove you're the best 🔥. Let's play, let's win, let's get paid! 💸
+
+
+<h4>CHATTING_</h4>
+
+😊👋 Need a convo buddy? 💬 Want to chat with someone who leaves in China? We got you! 💸 Plus, get PAID for chatting! 💰 Sound good? 😏 Let's link up and chat! 📲  😊
+</p>
+<!-- 👆 END -->
+
+</div>
+</div>
+
+<script>
+function goPage2(){page1.classList.remove("active");page2.classList.add("active")}
+function openContact(){contactPopup.style.display="flex"}
+function closeContact(){contactPopup.style.display="none"}
+function openInfo(){infoPopup.style.display="flex"}
+function closeInfo(){infoPopup.style.display="none"}
+
+/* SLIDER */
+const track=document.querySelector(".carousel-track");
+let slide=0;
+setInterval(()=>{
+ slide=(slide+1)%5;
+ track.style.transform=`translateX(-${slide*100}%)`;
+},5000);
+
+/* USERS (BIG MIXED AFRICA LIST) */
+const users=[
+{n:"Lucy Njoroge",c:"KE",cur:"KES",p:"07** *** 112"},
+{n:"Daniel Okello",c:"UG",cur:"UGX",p:"07** *** 419"},
+{n:"Chinedu Okafor",c:"NG",cur:"NGN",p:"08** *** 774"},
+{n:"Kwame Mensah",c:"GH",cur:"GHS",p:"05** *** 809"},
+{n:"Joseph Mushi",c:"TZ",cur:"TZS",p:"06** *** 901"},
+{n:"Sipho Dlamini",c:"ZA",cur:"ZAR",p:"07** *** 604"},
+{n:"Tebogo Molefe",c:"BW",cur:"BWP",p:"71** *** 204"},
+{n:"Thoko Banda",c:"MW",cur:"MWK",p:"09** *** 331"},
+{n:"Patrick Mwansa",c:"ZM",cur:"ZMW",p:"09** *** 551"},
+{n:"Grace Mukamana",c:"RW",cur:"RWF",p:"07** *** 403"},
+{n:"Tawanda Moyo",c:"ZW",cur:"ZWL",p:"07** *** 290"},
+{n:"Eric Mutiso",c:"KE",cur:"KES",p:"07** *** 254"},
+{n:"Ngozi Eze",c:"NG",cur:"NGN",p:"08** *** 733"},
+{n:"Nomsa Zulu",c:"ZA",cur:"ZAR",p:"07** *** 229"},
+{n:"Hassan Juma",c:"TZ",cur:"TZS",p:"06** *** 144"},
+{n:"Chisomo Phiri",c:"MW",cur:"MWK",p:"09** *** 764"},
+{n:"Neo Kgosi",c:"BW",cur:"BWP",p:"73** *** 882"},
+{n:"Abdul Sadiq",c:"NG",cur:"NGN",p:"08** *** 412"},
+{n:"Amanuel Tesfaye",c:"ET",cur:"ETB",p:"09** *** 781"},
+{n:"Moussa Diop",c:"SN",cur:"XOF",p:"77** *** 902"},
+{n:"Yao Kouassi",c:"CI",cur:"XOF",p:"01** *** 667"},
+{n:"Samuel Tetteh",c:"GH",cur:"GHS",p:"05** *** 441"},
+{n:"Brian Otieno",c:"KE",cur:"KES",p:"07** *** 845"},
+{n:"Sarah Namubiru",c:"UG",cur:"UGX",p:"07** *** 602"}
+];
+
+/* HELPERS */
+function shuffle(a){
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+}
+function amt(cur){
+ return Math.floor(Math.random()*900)+300;
+}
+
+/* QUEUE LIVE ACTIVITY */
+let queue=[...users];
+shuffle(queue);
+const box=document.getElementById("activity");
+
+function runLive(){
+ let burst=Math.floor(Math.random()*6)+2;
+ let shown=0;
+ let fast=setInterval(()=>{
+  if(queue.length===0){queue=[...users];shuffle(queue);}
+  let u=queue.shift();
+  box.innerText=`${u.n} (${u.c}) • ${u.p} • ${u.cur} ${amt(u.cur)} • Withdrawn`;
+  shown++;
+  if(shown>=burst){
+    clearInterval(fast);
+    setTimeout(runLive,Math.floor(Math.random()*4000)+2000);
+  }
+ },2000);
+}
+runLive();
+</script>
+
+</body>
+</html>
